@@ -1,5 +1,5 @@
-Brand marks are used to identify model developers. Names and trademarks belong to their respective owners.
-Google, Alibaba, ByteDance, Baichuan, Ant Group and NVIDIA SVGs: @lobehub/icons-static-svg 1.107.0, https://github.com/lobehub/lobe-icons
+Brand marks are used to identify model developers and project resources. Names and trademarks belong to their respective owners.
+Google, Alibaba, ByteDance, Baichuan, Ant Group, NVIDIA, GitHub and Hugging Face SVGs: @lobehub/icons-static-svg 1.107.0, https://github.com/lobehub/lobe-icons
 Xiaomi: Simple Icons, https://simpleicons.org/
 OpenBMB: https://github.com/OpenBMB
 

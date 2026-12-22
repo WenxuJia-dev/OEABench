@@ -175,3 +175,16 @@ footer .logo{font-size:1.06rem;color:var(--ink)}
 @media(max-width:1160px){#chart{min-width:calc(var(--n)*74px)}}
 @media(max-width:440px){.picker select{font-size:.85rem;padding-left:10px}.barcol .name{font-size:.84rem}.choices{max-width:100%}.choices button{padding:9px 8px}.stats{gap:15px 0}}
 @media(max-width:355px){.bar{gap:8px}.paper-link{padding:8px 9px}.logo{font-size:1rem}.actions{gap:8px}.actions .btn{font-size:.82rem;padding:11px 13px}.hero h1{font-size:2.1rem}.taskmap{padding:14px}#matrix{gap:4px}.choices button{font-size:.78rem;padding:7px 6px}}
+
+.resources{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px;margin:26px auto 0}
+.resources .btn{padding:10px 16px;font-size:.94rem;gap:7px;height:44px}
+.resources img{width:19px;height:19px}
+.pending{color:#536078;background:#f6f8fc;border-color:#dce3ee}
+.pending small{font-size:.72rem;font-weight:550;color:#56647d}
+.hero .actions{margin-top:16px}
+#hamburger{margin-left:auto}
+@media(max-width:700px){
+.resources{max-width:390px;gap:7px}
+.resources .btn{font-size:.85rem;padding:8px 11px;height:39px}
+.resources .pending{order:5}
+}
