@@ -1,44 +1,66 @@
-# OEABench evaluation
+<p align="center">
+  <img src="assets/mark.svg" width="58" alt="">
+</p>
 
-Evaluate an audio-video-text model on the Full setting of [OEABench](https://huggingface.co/datasets/Jaywilson/OEABench). The runner reads the ten task directories, sends the audiovisual input and question to a model, and reports accuracy and response counts by task and answer modality.
+<h1 align="center">OEABench</h1>
 
-## Data and setup
+<p align="center">
+  <strong>Mind the Gap</strong><br>
+  Unraveling Cross-Modal Interference and Evidence Attribution in Omni Models
+</p>
 
-Download the [OEABench dataset](https://huggingface.co/datasets/Jaywilson/OEABench) and keep its task directories together. Each task contains `qa.jsonl`, `annotations.jsonl`, and `videos/`. Python 3.9 or newer is required. The runner and Qwen-compatible backend use only the Python standard library.
+<p align="center">
+  <a href="https://wenxujia-dev.github.io/OEABench/"><strong>Project demo</strong></a> ·
+  <a href="https://arxiv.org/abs/2612.19105"><strong>Paper</strong></a> ·
+  <a href="https://huggingface.co/datasets/Jaywilson/OEABench"><strong>Dataset</strong></a> ·
+  <a href="OEABench-eval/README.md"><strong>Evaluation code</strong></a>
+</p>
 
-```text
-OEABench-eval/
-  evaluate.py                 # evaluation entry point
-  oeabench/data.py            # data and annotation loading
-  oeabench/scoring.py         # prompts, answer parsing and accuracy
-  oeabench/backends/qwen.py   # Qwen-compatible API adapter
-  examples/custom_model.py    # adapter template for another model
-```
+<p align="center"><strong>5,154 questions</strong> · <strong>10 tasks</strong> · <strong>4 evidence types</strong> · <strong>17 evaluated models</strong></p>
 
-## Run an evaluation
+OEABench evaluates whether omni models can connect the cue in a question to the evidence needed to answer it. Its tasks pair **visual content**, **speech semantics**, **non-speech sounds**, and **paralinguistic attributes** in different roles. For example, a visible action can identify the relevant context while the sound heard in that context determines the answer.
 
-Set `QWEN_API_KEY` in your environment, then run a small evaluation first:
+<p align="center">
+  <a href="https://wenxujia-dev.github.io/OEABench/#examples">
+    <img src="assets/readme/evidence-confusion.png" width="850" alt="A visual-to-non-speech example showing the correct sound and two model selections associated with speech and visual distractors">
+  </a>
+</p>
+
+## Model leaderboard
+
+<p align="center">
+  <a href="https://wenxujia-dev.github.io/OEABench/#results">
+    <img src="assets/readme/leaderboard.png" width="850" alt="Full audiovisual leaderboard for 17 models. Gemini 3.6 Flash leads at 61.0%, followed by Doubao Seed 2.1 Lite at 51.2% and Qwen3.8-Omni-Flash at 47.2%.">
+  </a>
+</p>
+
+Models are ranked by **macro-average accuracy across the ten tasks** under complete audiovisual input. Each task receives equal weight. Explore [interactive rankings by task](https://wenxujia-dev.github.io/OEABench/#results) or download the [full score table](results.csv).
+
+## Run the evaluation
+
+Download the [dataset](https://huggingface.co/datasets/Jaywilson/OEABench) and keep the task directories together. The runner uses Python 3.9 or newer and reads each task's `qa.jsonl`, `annotations.jsonl`, and `videos/` directory.
+
+For the included Qwen-compatible adapter, set `QWEN_API_KEY` and `QWEN_API_URL` for your audiovisual endpoint. From the repository root, run a small evaluation:
 
 ```bash
-python evaluate.py --dataset /path/to/OEABench \
+python OEABench-eval/evaluate.py \
+  --dataset /path/to/OEABench \
   --backend qwen --model YOUR_MODEL_NAME \
-  --directions S_to_N V_to_S --limit 2 --output results/smoke
+  --directions S_to_N V_to_S --limit 2 \
+  --output results/smoke
 ```
 
-The Qwen adapter sends each MP4 once, including its audio. Set `QWEN_API_URL` if your Qwen-compatible deployment uses another chat-completions endpoint. Verify that the selected model and endpoint support audiovisual inputs.
+Visual-answer tasks use exact-set matching. The remaining tasks require one choice. The runner saves predictions and accuracy summaries and records invalid responses and technical failures separately. See the [evaluation guide](OEABench-eval/README.md) for full runs, resuming, and connecting other models.
 
-For the full benchmark, omit `--directions` and `--limit` and use a new output directory. To continue an interrupted run with the same dataset and arguments, add `--resume`. If a previously started request has no saved result, the runner stops so that it can be inspected before another request is made. Only one process can use an output directory at a time.
+## Citation
 
-## Add a model
-
-Copy `examples/custom_model.py` and implement `Backend.generate(video, prompt)`. `video` is a path to the Full MP4, and `prompt` contains the question and options. Return the model's original text response. The runner does not pass reference answers or source annotations to the backend.
-
-Use an importable Python module name as `--backend`, for example `--backend my_model` for `my_model.py` in the working directory.
-
-## Scoring and output
-
-The runner requests option letters and supports comma-separated or JSON-list selections. Visual-answer tasks use exact-set matching; the other tasks require one option. Unparseable answers are `invalid`. API or input failures are `technical`. These records remain separate from scored wrong answers.
-
-The output directory contains `predictions.jsonl`, `summary.json`, `run.json`, and `attempts.jsonl`. Accuracy is calculated over scorable answers. `summary.json` reports each task, target-level macro averages, and the macro average across available tasks. Full ten-task averages require results for all ten tasks.
-
-[Paper](https://arxiv.org/abs/2612.19105) · [Project page](https://wenxujia-dev.github.io/OEABench/)
+```bibtex
+@misc{jia2026mind,
+  title         = {Mind the Gap: Unraveling Cross-Modal Interference and Evidence Attribution in Omni Models},
+  author        = {Jia, Wenxu and Zhang, Zihan and He, Yongbo and Fu, Dongjie and Cheng, Xize and Li, Linjun and Chen, Wenshi and Jin, Tao},
+  year          = {2026},
+  eprint        = {2612.19105},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.19105}
+}
+```
